@@ -11,13 +11,13 @@
 ### ROS 2 环境
 
 <p>
-  <img src="docs/preview-ros2.png" width="660" alt="RSSH ROS 2 界面预览" />
+  <img src="docs/preview-ros2.png" width="820" alt="RSSH ROS 2 界面预览" />
 </p>
 
 ### ROS 1 环境
 
 <p>
-  <img src="docs/preview-ros1.png" width="660" alt="RSSH ROS 1 界面预览" />
+  <img src="docs/preview-ros1.png" width="820" alt="RSSH ROS 1 界面预览" />
 </p>
 
 ## 核心特性
