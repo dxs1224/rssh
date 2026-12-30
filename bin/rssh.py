@@ -255,7 +255,8 @@ def pad_right(text: str, target_w: int) -> str:
 def box_line(inner: str, width: int, pal: Palette, bg: str = "") -> str:
     padded = pad_right(inner, width)
     if bg and pal.enabled:
-        return f"  {pal.border}│{pal.rst}{bg}{padded}{pal.rst}{pal.border}│{pal.rst}"
+        styled = padded.replace(pal.rst, f"{pal.rst}{bg}")
+        return f"  {pal.border}│{pal.rst}{bg}{styled}{pal.rst}{pal.border}│{pal.rst}"
     return f"  {pal.border}│{pal.rst}{padded}{pal.border}│{pal.rst}"
 
 
