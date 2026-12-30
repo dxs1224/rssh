@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "auto_popup": true,
+  "ros_mode": "auto",
+  "ros1_master_ip": "192.168.1.102",
+  "ros1_master_port": 11311,
+  "ros1_default_local_ip": "192.168.1.100",
+  "probe_online": true,
+  "probe_timeout_ms": 250,
+  "presets": [
+    {
+      "name": "Robot-A",
+      "host": "192.168.1.102",
+      "user": "robot",
+      "port": 22,
+      "password": "",
+      "description": "示例主机 A（密钥或密码登录）",
+      "host_key_policy": "accept-new",
+      "x11_forward": true,
+      "ros1_set_master": true,
+      "color": "mauve"
+    },
+    {
+      "name": "Robot-B",
+      "host": "192.168.1.102",
+      "user": "robot",
+      "port": 22,
+      "password": "",
+      "description": "示例主机 B（同 IP 双系统）",
+      "host_key_policy": "reset",
+      "x11_forward": true,
+      "ros1_set_master": true,
+      "color": "sapphire"
+    }
+  ]
+}
