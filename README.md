@@ -21,12 +21,12 @@ ROS 2 环境（自动识别 `RMW_IMPLEMENTATION` / `ROS_DOMAIN_ID`，不写入�
   ╭─ RSSH · 环境 ──────────────────────────────────────────────────────────────╮
   │  ● user@laptop  │  192.168.1.104                   ◆ ROS 2 humble (zenoh)  │
   ├────────────────────────────────────────────────────────────────────────────┤
-  │   [1]  远程 Robot-A     示例主机 A · robot@192.168.1.102           ● 在线  │
-  │ ❯ [2]  保持本机网络     跳过连接 · 保持当前默认环境                  默认  │
-  │   [3]  远程 Robot-B     示例主机 B · robot@192.168.1.102           ● 在线  │
-  │   [4]  手动 SSH         临时输入主机、用户名与密码                         │
+  │   [1]  远程 Robot-A     示例主机 A · robot@192.168.1.102           ● 在线    │
+  │ ❯ [2]  保持本机网络     跳过连接 · 保持当前默认环境                  默认        │
+  │   [3]  远程 Robot-B     示例主机 B · robot@192.168.1.102           ● 在线    │
+  │   [4]  手动 SSH         临时输入主机、用户名与密码                              │
   ├────────────────────────────────────────────────────────────────────────────┤
-  │  ↑↓ 选择 · Enter 确认 · 数字 直达 · Esc 跳过 · a 预设 · r 刷新             │
+  │  ↑↓ 选择 · Enter 确认 · 数字 直达 · Esc 跳过 · a 预设 · r 刷新                 │
   ╰────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -36,13 +36,13 @@ ROS 1 环境（额外提供本地主机 / 从机调试模式）：
   ╭─ RSSH · 环境 ──────────────────────────────────────────────────────────────╮
   │  ● user@laptop  │  192.168.1.104                           ◆ ROS 1 noetic  │
   ├────────────────────────────────────────────────────────────────────────────┤
-  │ ❯ [1]  本地主机调试     localhost:11311                              默认  │
-  │   [2]  本地从机调试     本机IP → 192.168.1.102:11311                       │
-  │   [3]  远程 Robot-A     示例主机 A · robot@192.168.1.102           ● 在线  │
-  │   [4]  远程 Robot-B     示例主机 B · robot@192.168.1.102           ● 在线  │
-  │   [5]  手动 SSH         临时输入主机、用户名与密码                         │
+  │ ❯ [1]  本地主机调试     localhost:11311                              默认    │
+  │   [2]  本地从机调试     本机IP → 192.168.1.102:11311                         │
+  │   [3]  远程 Robot-A     示例主机 A · robot@192.168.1.102           ● 在线    │
+  │   [4]  远程 Robot-B     示例主机 B · robot@192.168.1.102           ● 在线    │
+  │   [5]  手动 SSH         临时输入主机、用户名与密码                              │
   ├────────────────────────────────────────────────────────────────────────────┤
-  │  ↑↓ 选择 · Enter 确认 · 数字 直达 · Esc 跳过 · a 预设 · r 刷新             │
+  │  ↑↓ 选择 · Enter 确认 · 数字 直达 · Esc 跳过 · a 预设 · r 刷新                 │
   ╰────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -79,12 +79,10 @@ ROS 1 环境（额外提供本地主机 / 从机调试模式）：
 
 ## 一键安装
 
-> 上传到你自己的 GitHub 仓库后，将下面命令中的 `<USER>/<REPO>` 替换为你的用户名和仓库名（如 `alice/rssh`）。
-
 ### 方式一：`git clone` 安装（推荐）
 
 ```bash
-git clone https://github.com/<USER>/<REPO>.git rssh
+git clone https://github.com/dxs1224/rssh.git rssh
 cd rssh
 ./install.sh
 ```
@@ -92,13 +90,13 @@ cd rssh
 ### 方式二：`wget` 一键远程安装
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh | RSSH_REPO=<USER>/<REPO> bash
+wget -qO- https://raw.githubusercontent.com/dxs1224/rssh/main/install.sh | bash
 ```
 
 ### 方式三：`curl` 一键远程安装
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh | RSSH_REPO=<USER>/<REPO> bash
+curl -fsSL https://raw.githubusercontent.com/dxs1224/rssh/main/install.sh | bash
 ```
 
 ### 安装选项
@@ -107,13 +105,14 @@ curl -fsSL https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh | RSS
 | --- | --- |
 | `--no-auto` / `RSSH_NO_AUTO=1` | 安装后不在新终端自动弹出（写入 `auto_popup: false`） |
 | `--alias-sb` / `RSSH_ALIAS_SB=1` | 额外添加 `alias sb='rssh'` 兼容旧习惯 |
+| `--repo <owner/repo>` / `RSSH_REPO=<owner/repo>` | 远程安装时指定其他 Fork 仓库（默认 `dxs1224/rssh`） |
 | `--branch <name>` / `RSSH_BRANCH=<name>` | 远程安装时指定分支或标签（默认 `main`） |
 | `--check` | 仅检查依赖环境，不执行安装 |
 
 例如远程安装并关闭自动弹出：
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh | RSSH_REPO=<USER>/<REPO> RSSH_NO_AUTO=1 bash
+wget -qO- https://raw.githubusercontent.com/dxs1224/rssh/main/install.sh | RSSH_NO_AUTO=1 bash
 ```
 
 ## 快速开始与配置

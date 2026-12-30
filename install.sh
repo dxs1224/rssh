@@ -11,7 +11,7 @@ MARK_END="# <<< rssh <<<"
 
 ENABLE_AUTO="${RSSH_ENABLE_AUTO:-1}"
 INSTALL_ALIAS_SB="${RSSH_ALIAS_SB:-0}"
-REPO="${RSSH_REPO:-}"
+REPO="${RSSH_REPO:-dxs1224/rssh}"
 BRANCH="${RSSH_BRANCH:-main}"
 CHECK_ONLY=0
 
@@ -26,8 +26,8 @@ usage() {
     ./install.sh [选项]
 
   远程一键安装 (wget / curl):
-    wget -qO- https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh | RSSH_REPO=<USER>/<REPO> bash
-    curl -fsSL https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh | RSSH_REPO=<USER>/<REPO> bash
+    wget -qO- https://raw.githubusercontent.com/dxs1224/rssh/main/install.sh | bash
+    curl -fsSL https://raw.githubusercontent.com/dxs1224/rssh/main/install.sh | bash
 
 选项:
   --no-auto            不在新终端自动弹出（写入 config.json: auto_popup=false）
@@ -140,7 +140,7 @@ fi
 if [[ -z "$SRC_DIR" ]]; then
     if [[ -z "$REPO" ]]; then
         echo "错误: 当前为远程管道安装模式，请通过 --repo <owner/repo> 或 RSSH_REPO=<owner/repo> 指定 GitHub 仓库。" >&2
-        echo "示例: wget -qO- https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh | RSSH_REPO=<USER>/<REPO> bash" >&2
+        echo "示例: wget -qO- https://raw.githubusercontent.com/dxs1224/rssh/main/install.sh | bash" >&2
         exit 1
     fi
     command -v tar >/dev/null 2>&1 || { echo "错误: 远程安装需要 tar 命令。" >&2; exit 1; }
