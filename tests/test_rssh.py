@@ -71,8 +71,8 @@ class TestRssh(unittest.TestCase):
 
         r1 = rssh.RosEnv("ros1", "noetic", "", "", "", "", "env")
         items1, def1 = rssh.build_menu_items(cfg, r1)
-        self.assertEqual([it.label for it in items1], ["本地主机调试", "本地从机调试", "远程 Robot-A", "远程 Robot-B", "手动 SSH"])
-        self.assertEqual(def1, 0)
+        self.assertEqual([it.label for it in items1], ["远程 Robot-A", "本地从机调试", "本地主机调试", "远程 Robot-B", "手动 SSH"])
+        self.assertEqual(def1, 2)
         self.assertEqual(items1[def1].kind, "ros1_local")
 
     def test_render_box_alignment_and_no_sb(self):

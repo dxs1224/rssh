@@ -542,11 +542,45 @@ def build_menu_items(cfg: Dict, ros: RosEnv) -> Tuple[List[MenuItem], int]:
     default_idx = 0
 
     if ros.mode == "ros1":
+        # ROS 1 order:
+        # 1. first preset (e.g. Robot-A / Magic)
+        # 2. 本地从机调试 (local IP -> remote master)
+        # 3. 本地主机调试 (default highlight -> Enter stays local master)
+        # 4. remaining presets (e.g. Robot-B / OS-mate, custom...)
+        # 5. 手动 SSH
         master_ip = cfg.get("ros1_master_ip", "192.168.1.102")
         master_port = int(cfg.get("ros1_master_port", 11311))
+        idx_num = 1
+        if presets:
+            p0 = presets[0]
+            port_part = f":{p0['port']}" if p0.get("port", 22) != 22 else ""
+            target = f"{p0['user']}@{p0['host']}{port_part}"
+            desc = f"{p0['description']} · {target}" if p0.get("description") else target
+            items.append(
+                MenuItem(
+                    key=str(idx_num),
+                    label=f"远程 {p0['name']}",
+                    subtitle=desc,
+                    color=p0.get("color", "mauve"),
+                    kind="preset",
+                    preset=p0,
+                )
+            )
+            idx_num += 1
         items.append(
             MenuItem(
-                key="1",
+                key=str(idx_num),
+                label="本地从机调试",
+                subtitle=f"本机IP → {master_ip}:{master_port}",
+                color="teal",
+                kind="ros1_slave",
+            )
+        )
+        idx_num += 1
+        default_idx = len(items)
+        items.append(
+            MenuItem(
+                key=str(idx_num),
                 label="本地主机调试",
                 subtitle=f"localhost:{master_port}",
                 color="green",
@@ -554,17 +588,8 @@ def build_menu_items(cfg: Dict, ros: RosEnv) -> Tuple[List[MenuItem], int]:
                 is_default=True,
             )
         )
-        items.append(
-            MenuItem(
-                key="2",
-                label="本地从机调试",
-                subtitle=f"本机IP → {master_ip}:{master_port}",
-                color="teal",
-                kind="ros1_slave",
-            )
-        )
-        idx_num = 3
-        for p in presets:
+        idx_num += 1
+        for p in presets[1:]:
             port_part = f":{p['port']}" if p.get("port", 22) != 22 else ""
             target = f"{p['user']}@{p['host']}{port_part}"
             desc = f"{p['description']} · {target}" if p.get("description") else target
@@ -573,7 +598,7 @@ def build_menu_items(cfg: Dict, ros: RosEnv) -> Tuple[List[MenuItem], int]:
                     key=str(idx_num) if idx_num <= 9 else "",
                     label=f"远程 {p['name']}",
                     subtitle=desc,
-                    color=p.get("color", "mauve"),
+                    color=p.get("color", "sapphire"),
                     kind="preset",
                     preset=p,
                 )
@@ -588,7 +613,6 @@ def build_menu_items(cfg: Dict, ros: RosEnv) -> Tuple[List[MenuItem], int]:
                 kind="manual",
             )
         )
-        default_idx = 0
     else:
         # ROS 2 or non-ROS:
         # 1. first preset (e.g. Robot-A)
