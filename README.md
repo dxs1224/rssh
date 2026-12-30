@@ -10,11 +10,15 @@
 
 ### ROS 2 环境（自动识别 `RMW_IMPLEMENTATION` / `ROS_DOMAIN_ID`，不写入废弃的 ROS 1 变量）
 
-![RSSH ROS 2 界面预览](docs/preview-ros2.png)
+<p>
+  <img src="docs/preview-ros2.png" width="660" alt="RSSH ROS 2 界面预览" />
+</p>
 
 ### ROS 1 环境（额外提供本地主机 / 从机调试模式）
 
-![RSSH ROS 1 界面预览](docs/preview-ros1.png)
+<p>
+  <img src="docs/preview-ros1.png" width="660" alt="RSSH ROS 1 界面预览" />
+</p>
 
 ## 核心特性
 
